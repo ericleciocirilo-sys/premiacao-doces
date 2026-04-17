@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premiação 🎁</title>
+
+<style>
+body{
+  font-family: Arial, sans-serif;
+  text-align:center;
+  color:#fff;
+  margin:0;
+  background: url('https://viagem.cnnbrasil.com.br/wp-content/uploads/sites/5/2021/05/onde-pedir-brigadeiro-sao-paulo.gif?w=1000') no-repeat center/cover;
+}
+
+.container{
+  margin-top:80px;
+  background: rgba(0,0,0,0.75);
+  display:inline-block;
+  padding:30px;
+  border-radius:15px;
+  width:90%;
+  max-width:400px;
+}
+
+input{
+  padding:12px;
+  font-size:18px;
+  border-radius:8px;
+  border:none;
+  width:90%;
+}
+
+button{
+  padding:12px 20px;
+  font-size:18px;
+  border:none;
+  border-radius:10px;
+  margin-top:15px;
+  cursor:pointer;
+  background:#00c853;
+  color:#fff;
+  width:95%;
+}
+
+.whatsapp{
+  background:#25D366;
+}
+
+#resultado{
+  margin-top:20px;
+  font-size:22px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>🎁 Descubra seu prêmio</h1>
+  <p>Digite o código da sua caixa:</p>
+  
+  <input type="text" id="codigo" placeholder="Ex: X7A92">
+  <button onclick="verificarCodigo()">Verificar</button>
+
+  <div id="resultado"></div>
+  <div id="acao"></div>
+</div>
+
+<script>
+
+const LIMITE_PREMIOS = 2;
+
+let usados = JSON.parse(localStorage.getItem("usados")) || [];
+let premios = parseInt(localStorage.getItem("premios")) || 0;
+
+function verificarCodigo(){
+  const codigo = document.getElementById("codigo").value.toUpperCase();
+  const resultado = document.getElementById("resultado");
+  const acao = document.getElementById("acao");
+
+  acao.innerHTML = "";
+
+  if(usados.includes(codigo)){
+    resultado.innerHTML = "⚠️ Código já utilizado!";
+    return;
+  }
+
+  if(premios < LIMITE_PREMIOS && Math.random() < 0.07){
+    resultado.innerHTML = "🎉 Parabéns! Você conseguiu, essa é uma caixa premiada 😄";
+
+    acao.innerHTML = `
+      <a href="https://wa.me/5581999511120?text=Peguei%20a%20caixa%20premiada!" target="_blank">
+        <button class="whatsapp">Falar no WhatsApp</button>
+      </a>
+    `;
+
+    premios++;
+  } else {
+    resultado.innerHTML = "❌ Não foi dessa vez, mas boa sorte na próxima 😉";
+  }
+
+  usados.push(codigo);
+  salvar();
+}
+
+function salvar(){
+  localStorage.setItem("usados", JSON.stringify(usados));
+  localStorage.setItem("premios", premios);
+}
+
+/* RESET AUTOMÁTICO */
+const hoje = new Date().toLocaleDateString();
+if(localStorage.getItem("data") !== hoje){
+  localStorage.clear();
+  localStorage.setItem("data", hoje);
+}
+
+</script>
+
+</body>
+</html>
